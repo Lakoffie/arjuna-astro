@@ -1,0 +1,74 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+
+const articles = [
+  {
+    title: 'Mengenal Kopi Nongko: Kopi Lokal Jenis Excelsa',
+    description: 'Mengenal kopi Nongko yang dikenal di sekitar Pabelan dan hubungannya dengan jenis kopi Excelsa.',
+    category: 'Mengenal Kopi',
+    date: '29 Desember 2026',
+    datetime: '2026-12-29',
+    url: '/blog/mengenal-kopi-nongko/'
+  }
+];
+---
+
+<BaseLayout
+  title="Blog Arjuna Coffee | Cerita dan Pengetahuan Kopi"
+  description="Baca cerita, pengetahuan kopi Nusantara, proses roasting tradisional, dan informasi seputar kopi dari Arjuna Coffee Pabelan."
+  canonical="https://arjunacoffee.biz.id/blog/"
+>
+  <Navbar />
+
+  <main class="blog-page">
+    <section class="blog-heading">
+      <div class="container">
+        <span class="eyebrow">ARJUNA COFFEE JOURNAL</span>
+        <h1>Catatan Seputar Kopi</h1>
+        <p>
+          Cerita, pengetahuan, dan pengalaman sederhana
+          tentang kopi Nusantara dan proses di baliknya.
+        </p>
+      </div>
+    </section>
+
+    <section class="blog-list-section">
+      <div class="container">
+        <div class="blog-section-title">
+          <h2>Artikel Terbaru</h2>
+          <p>Catatan dan cerita dari Arjuna Coffee.</p>
+        </div>
+
+        <div class="blog-grid">
+          {articles.map((article) => (
+            <article class="blog-card">
+              <div class="blog-card-content">
+                <span class="blog-category">{article.category}</span>
+
+                <h3>
+                  <a href={article.url}>{article.title}</a>
+                </h3>
+
+                <p>{article.description}</p>
+
+                <div class="blog-card-meta">
+                  <time datetime={article.datetime}>
+                    {article.date}
+                  </time>
+                  <a href={article.url} class="blog-read-more">
+                    Baca artikel →
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
