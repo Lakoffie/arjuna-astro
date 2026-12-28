@@ -1,0 +1,40 @@
+
+---
+interface Props {
+  scrolled?: boolean;
+}
+
+const { scrolled = false } = Astro.props;
+---
+
+<header class={scrolled ? "navbar scrolled" : "navbar"} id="navbar">
+  <div class="container nav-inner">
+    <a href="/#beranda" class="brand">Arjuna <span>Coffee</span></a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Buka menu navigasi"
+      aria-expanded="false"
+      aria-controls="navDropdown"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <nav class="nav-dropdown" id="navDropdown" aria-label="Menu utama">
+    <div class="container">
+      <ul class="nav-dropdown-list">
+        <li><a href="/#beranda">Home</a></li>
+        <li><a href="/#about-us">About Us</a></li>
+        <li><a href="/#kontak">Contact Us</a></li>
+        <li><a href="/menu/">Menu</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/community/">Community</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>

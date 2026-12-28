@@ -1,0 +1,566 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<BaseLayout
+  title="Menu Arjuna Coffee Pabelan | Daftar Harga Kopi"
+  description="Lihat menu dan harga Arjuna Coffee Pabelan. Tersedia kopi Robusta, Arabika, kopi Nongko, Traditional Coffee, Arjuna Signature, Latte, minuman non-kopi, camilan, dan jasa roasting kopi."
+  canonical="https://arjunacoffee.biz.id/menu/"
+  ogTitle="Menu Arjuna Coffee Pabelan | Daftar Harga Kopi"
+  ogDescription="Jelajahi pilihan kopi Nusantara, minuman signature, camilan, dan jasa roasting di Arjuna Coffee Pabelan."
+>
+  <script type="application/ld+json" slot="head">
+  {
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    "name": "Menu Arjuna Coffee",
+    "description": "Katalog menu kopi klasik sangrai drum manual, minuman non kopi, dan cemilan Arjuna Coffee.",
+    "hasMenuSection": [
+      {
+        "@type": "MenuSection",
+        "name": "Manual Kopi",
+        "hasMenuItem": [
+          { "@type": "MenuItem", "name": "Kopi Tubruk", "offers": { "@type": "Offer", "price": "15000", "priceCurrency": "IDR" } },
+          { "@type": "MenuItem", "name": "Vietnam Drip", "offers": { "@type": "Offer", "price": "18000", "priceCurrency": "IDR" } },
+          { "@type": "MenuItem", "name": "Kopi Susu Tubruk", "offers": { "@type": "Offer", "price": "18000", "priceCurrency": "IDR" } }
+        ]
+      },
+      {
+        "@type": "MenuSection",
+        "name": "Classic Coffee",
+        "hasMenuItem": [
+          { "@type": "MenuItem", "name": "Espresso", "offers": { "@type": "Offer", "price": "15000", "priceCurrency": "IDR" } },
+          { "@type": "MenuItem", "name": "Americano", "offers": { "@type": "Offer", "price": "17000", "priceCurrency": "IDR" } },
+          { "@type": "MenuItem", "name": "V60", "offers": { "@type": "Offer", "price": "22000", "priceCurrency": "IDR" } }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NM8X2L6D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+  <!-- NAVBAR -->
+<Navbar scrolled />
+
+  <!-- HEADER MENU -->
+  <section class="menu-hero">
+    <div class="container">
+      <span class="eyebrow">Tradisional Roasting • Katalog</span>
+      <h1>Menu Arjuna Coffee</h1>
+      <p>
+        Kopi yang disangrai secara tradisional untuk menghasilkan rasa kopi klasik dan menyegarkan .
+      </p>
+
+      <div class="filter-tabs menu-filter-bar" role="tablist" aria-label="Filter kategori menu">
+        <button type="button" class="tab-btn active" data-filter="all">Semua</button>
+        <button type="button" class="tab-btn" data-filter="manual-kopi">Traditional Coffee</button>
+        <button type="button" class="tab-btn" data-filter="classic-coffee">Modern Coffee </button>
+        <button type="button" class="tab-btn" data-filter="arjuna-origin">Arjuna Signature</button>
+        <button type="button" class="tab-btn" data-filter="latte">Latte Series</button>
+        <button type="button" class="tab-btn" data-filter="non-kopi">Non Coffee</button>
+        <button type="button" class="tab-btn" data-filter="cemilan">Snacks</button>
+        <button type="button" class="tab-btn" data-filter="others">Jasa Roasting & Bubuk Kopi</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAFTAR MENU -->
+  <main class="section menu-catalog">
+    <div class="container">
+
+      <!-- 1. MANUAL KOPI -->
+      <section class="menu-group" data-group="manual-kopi" aria-labelledby="cat-manual">
+        <div class="menu-group-head">
+          <span class="menu-group-num">01</span>
+          <h2 id="cat-manual">Traditional Coffee</h2>
+        </div>
+        <div class="menu-list">
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Kopi Tubruk Robusta</h3>
+                <span class="menu-price">Rp 5.000</span>
+              </div>
+              <p>Bubuk kopi Robusta yang diseduh langsung dengan air panas</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Profil:</strong> Pekat & bold dengan pahit yang menyegarkan.</p>
+</div>
+            </details>
+          </article>
+
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Kopi Tubruk Arabika</h3>
+                <span class="menu-price">Rp 7.000</span>
+              </div>
+              <p>Bubuk kopi Arabika yang diseduh langsung dengan air panas</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Profil:</strong> Kopi pekat dengan sentuhan asam yang menyegarkan.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Kopi Susu Tubruk</h3>
+                <span class="menu-price">Rp 8.000</span>
+              </div>
+              <p>Kopi tubruk +  susu.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Profil:</strong> perpaduan Kopi dan susu yang lebih pekat saat didiamkan lebih lama.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Vietnam Drip</h3>
+                <span class="menu-price">Rp 10.000</span>
+              </div>
+              <p>Kopi susu yang diseduh perlahan menggunakan penyaring khas Vietnam.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Profil:</strong> Kopi pekat sedikit ampas, manis dan creamy.</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. CLASSIC COFFEE -->
+      <section class="menu-group" data-group="classic-coffee" aria-labelledby="cat-classic">
+        <div class="menu-group-head">
+          <span class="menu-group-num">02</span>
+          <h2 id="cat-classic">Modern Coffee</h2>
+        </div>
+        <div class="menu-list">
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Espresso</h3>
+                <span class="menu-price">Rp 10.000</span>
+              </div>
+              <p>Ekstraksi kopi menggunakan tekanan tinggi untuk menghasilkan seduhan kopi tana ampas.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Profil:</strong>Pahit intens, body tebal.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Americano ( Hot / Ice )</h3>
+                <span class="menu-price">Rp 12.000</span>
+              </div>
+              <p>Perpaduan espresso dan air untuk menghasilkan kopi hitam dengan karakter lebih ringan dibandingkan espresso.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Profil:</strong>Lebih sweet dibanding espresso.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>V60 ( Hot / Ice )</h3>
+                <span class="menu-price">Rp 22.000</span>
+              </div>
+              <p>Kopi seduh manual menggunakan metode pour over yang menonjolkan karakter alami dan keunikan setiap jenis biji kopi.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Profil:</strong>Karakter,tingkat keasaman, kemanisan, dan body yang berbeda sesuai biji kopi.</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. ARJUNA ORIGIN -->
+      <section class="menu-group" data-group="arjuna-origin" aria-labelledby="cat-origin">
+        <div class="menu-group-head">
+          <span class="menu-group-num">03</span>
+          <h2 id="cat-origin">Arjuna Signature</h2>
+        </div>
+        <div class="menu-list">
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Arjuna Signature Classic ( Hot / Ice ) </h3>
+                <span class="menu-price">Rp 10.000</span>
+              </div>
+              <p>Ekstraksi kopi dengan tambahan gula.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Profil:</strong> Rasa Pahit Kopi yang lebih Sweet dibanding Americano.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Arjuna Flavouried Classic ( Hot / Ice ) </h3>
+                <span class="menu-price">Rp 10.000</span>
+              </div>
+              <p>Ekstraksi Kopi dipadu dengan flavour</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Gula aren :</strong>Karakter kopi dengan sentuhan rasa dan aroma gula aren yang menyenangkan.</p>
+                <p><strong>Hazelnut:</strong>Karakter kopi dengan sentuhan rasa dan aroma hazelnut yang menyenangkan.</p>
+                <p><strong>Vanilla :</strong>Karakter kopi dengan sentuhan rasa dan aroma Vanilla yang menyenangkan.</p>
+                <p><strong>Butterscotch :</strong>Karakter kopi dengan sentuhan rasa dan aroma Butterscotch yang menyenangkan.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Arjuna Creamy Siganture ( Hot / Ice ) </h3>
+                <span class="menu-price">Rp 14.000</span>
+              </div>
+              <p>Ekstraksi kopi dengan racikan khusus Arjuna Coffee.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Gula aren:</strong> Karakter kopi yang bold, creamy dengan sentuhan gula aren.</p>
+                <p><strong>Hazelnut:</strong> Karakter kopi yang bold, creamy dengan sentuhan Hazelnut.</p>
+                <p><strong>Vanilla:</strong>Karakter kopi yang bold, creamy dengan sentuhan Vanilla.</p>
+                <p><strong>Butterscotch:</strong> Karakter kopi yang bold, creamy dengan sentuhan Butterscotch.</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. LATTE -->
+      <section class="menu-group" data-group="latte" aria-labelledby="cat-latte">
+        <div class="menu-group-head">
+          <span class="menu-group-num">04</span>
+          <h2 id="cat-latte">Latte Series </h2>
+        </div>
+        <div class="menu-list">
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Gula Aren Latte ( Hot / Ice ) </h3>
+                <span class="menu-price">Rp 15.000</span>
+              </div>
+              <p>Latte susu yang dipadukan gula aren untuk rasa hangat, akrab, dan tetap punya kedalaman kopi.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Profil:</strong> Milky, gula aren klasik, aftertaste lembut.</p>
+              </div>
+            </details>
+          </article>
+  
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Vanilla Latte ( Hot / Ice ) </h3>
+                <span class="menu-price">Rp 15.000</span>
+              </div>
+              <p>Susu steamed bertekstur lembut dengan sentuhan vanila dan base espresso.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Profil:</strong> Creamy, manis ringan, aroma vanila-kopi seimbang.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Hazelnut Latte ( Hot / Ice ) </h3>
+                <span class="menu-price">Rp 15.000</span>
+              </div>
+              <p>Susu steamed bertekstur lembut dengan sentuhan hazelnut dan base espresso.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Profil:</strong> Kacang panggang, lembut, tidak terlalu berat.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Butterscotch Latte ( Hot / Ice ) </h3>
+                <span class="menu-price">Rp 15.000</span>
+              </div>
+              <p>Susu steamed bertekstur lembut dengan sentuhan butterscotch dan base espresso.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Profil:</strong> Creamy, manis ringan, aroma butterscotch-kopi seimbang.</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. NON KOPI -->
+      <section class="menu-group" data-group="non-kopi" aria-labelledby="cat-nonkopi">
+        <div class="menu-group-head">
+          <span class="menu-group-num">05</span>
+          <h2 id="cat-nonkopi">Non Coffee</h2>
+        </div>
+        <div class="menu-list">
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Teh</h3>
+                <span class="menu-price">Rp 5.000</span>
+              </div>
+              <p>Seduhan teh klasik yang bersih dan menenangkan untuk menemani waktu santai di area outdoor.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Profil:</strong> Ringan, sepat tipis, opsi tawar atau manis.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Milk Flavoured Creamy ( Hot / Ice ) </h3>
+                <span class="menu-price">Rp 12.000</span>
+              </div>
+              <p>Perpaduan susu creamy dengan sentuhan Rasa yang lembut dan manis ringan.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Milk Hazelnut Creamy:</strong> Lembut, manis seimbang dengan rasa dan aroma hazelnut yang menyenangkan.</p>
+                <p><strong>Milk Vanilla Creamy:</strong> Lembut, manis seimbang dengan rasa dan aroma Vanilla yang menyenangkan.</p>
+                <p><strong>Milk Butterscotch Creamy:</strong> Lembut, manis seimbang dengan rasa dan aroma Butterscotch yang menyenangkan.</p>
+              </div>
+            </details>
+          </article>
+          
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Coklat ( Hot / Ice ) </h3>
+                <span class="menu-price">Rp 15.000</span>
+              </div>
+              <p>Minuman cokelat pekat yang cocok untuk teman ngobrol tanpa kafein kopi.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Profil:</strong> Cokelat klasik, rich, bisa disajikan panas atau es.</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. CEMILAN -->
+      <section class="menu-group" data-group="cemilan" aria-labelledby="cat-cemilan">
+        <div class="menu-group-head">
+          <span class="menu-group-num">06</span>
+          <h2 id="cat-cemilan">Snacks</h2>
+        </div>
+        <div class="menu-list">
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Pop Mie</h3>
+                <span class="menu-price">Rp 10.000</span>
+              </div>
+              <p>Pilihan praktis dan hangat untuk malam hari atau cuaca sejuk di kedai.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Sajian:</strong> Disajikan panas langsung di tempat.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Singkong Keju</h3>
+                <span class="menu-price">Rp 10.000</span>
+              </div>
+              <p>Singkong goreng empuk di dalam, renyah di luar, dengan taburan keju gurih—pas untuk kopi tubruk.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Sajian:</strong> Hangat, gurih, cocok untuk sharing.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Tela-Tela</h3>
+                <span class="menu-price">Rp 10.000</span>
+              </div>
+              <p>Irisan singkong goreng kering berbumbu gurih klasik yang renyah untuk teman ngobrol.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Rasa</summary>
+              <div class="menu-note-body">
+                <p><strong>Sajian:</strong> Crispy, gurih ringan, mudah dinikmati.</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. OTHERS -->
+      <section class="menu-group" data-group="others" aria-labelledby="cat-others">
+        <div class="menu-group-head">
+          <span class="menu-group-num">07</span>
+          <h2 id="cat-others">Jasa Roasting & Bubuk Kopi</h2>
+        </div>
+        <div class="menu-list">
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Jasa Roasting & Giling Kopi</h3>
+                <span class="menu-price"> Rp 15.000-20.000/kg</span>
+              </div>
+              <p>Pilihan praktis bagi kamu yang memiliki biji kopi sendiri di rumah.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Jasa </summary>
+              <div class="menu-note-body">
+                 <p><strong>Roasting saja:</strong> Rp 15.000/batch (maksimal 1,5 kg biji kopi).</p>
+                  <p><strong>Roasting dan giling:</strong> Rp 20.000/kg (berdasarkan berat akhir bubuk kopi).</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Bubuk Kopi Robusta</h3>
+                <span class="menu-price">Mulai dari Rp 15.000</span>
+              </div>
+              <p>Pilihan untuk kamu yang menyukai karakter kopi Robusta yang kuat dan pahit.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Harga </summary>
+              <div class="menu-note-body">
+                <p><strong>100 gram :</strong>  Rp 15.000.</p>
+                <p><strong>200 gram :</strong> Rp 30.000. </p>
+                <p><strong>500 gram :</strong> Rp 75.000.</p>
+                <p><strong>1000 gram :</strong> Rp 150.000.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Bubuk Kopi Nongko</h3>
+                <span class="menu-price">Mulai dari Rp 18.000</span>
+              </div>
+              <p>Pilihan untuk kamu yang ingin mencoba kopi Nongko dari kebun Pabelan. Stok terbatas.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Harga </summary>
+              <div class="menu-note-body">
+                <p><strong>100 gram :</strong>  Rp 18.000.</p>
+                <p><strong>200 gram :</strong> Rp 36.000. </p>
+                <p><strong>500 gram :</strong> Rp 90.000.</p>
+                <p><strong>1000 gram :</strong> Rp 180.000.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="menu-row">
+            <div class="menu-row-main">
+              <div class="menu-row-top">
+                <h3>Bubuk Kopi Arabika</h3>
+                <span class="menu-price">Mulai dari Rp 25.000</span>
+              </div>
+              <p>Untuk kamu yang menyukai karakter Arabika dengan rasa lebih lembut dan sensasi asam khasnya.</p>
+            </div>
+            <details class="menu-note">
+              <summary>Detail Harga </summary>
+              <div class="menu-note-body">
+                <p><strong>100 gram :</strong> Rp 25.000.</p>
+                <p><strong>200 gram :</strong> Rp 50.000.</p>
+                <p><strong>500 gram :</strong> Rp 125.000.</p>
+                <p><strong>1000 gram :</strong> Rp 250.000.</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+<Footer />
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.menu-filter-bar .tab-btn');
+      const groups = document.querySelectorAll('.menu-group');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+
+          const filter = tab.getAttribute('data-filter');
+          groups.forEach((group) => {
+            const match = filter === 'all' || group.getAttribute('data-group') === filter;
+            group.style.display = match ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
