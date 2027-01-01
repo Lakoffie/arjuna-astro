@@ -1,0 +1,253 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+
+const article = {
+  title: 'Tingkat Roasting Kopi: Light, Medium, dan Dark Roast',
+  description:
+    'Kenali perbedaan light roast, medium roast, dan dark roast serta pengaruhnya terhadap karakter rasa kopi. Pelajari proses sangrai dan pilihan roasting di Arjuna Coffee Pabelan.',
+  url: 'https://arjunacoffee.biz.id/blog/tingkat-roasting-kopi/',
+  image: 'https://arjunacoffee.biz.id/images/blog/kopi-beans-optimized.webp',
+  datePublished: '2027-01-02',
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: article.title,
+  description: article.description,
+  url: article.url,
+  image: article.image,
+  datePublished: article.datePublished,
+  dateModified: article.datePublished,
+  inLanguage: 'id-ID',
+  author: {
+    '@type': 'Organization',
+    name: 'Arjuna Coffee',
+    url: 'https://arjunacoffee.biz.id/',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Arjuna Coffee',
+    url: 'https://arjunacoffee.biz.id/',
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': article.url,
+  },
+};
+---
+
+<BaseLayout
+  title={`${article.title} | Arjuna Coffee`}
+  description={article.description}
+  canonical={article.url}
+  ogTitle={article.title}
+  ogDescription={article.description}
+  ogUrl={article.url}
+  ogType="article"
+  ogImage={article.image}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <Navbar />
+
+  <main class="article-page">
+    <article class="article-container">
+      <header class="article-header">
+        <span class="blog-category">Edukasi Kopi</span>
+        <h1>{article.title}</h1>
+        <p class="article-meta">
+          Oleh Arjuna Coffee ·<time datetime={article.datePublished}>2 Januari 2027</time>
+        </p>
+      </header>
+
+      <figure class="article-hero-image">
+        <img src="/images/blog/kopi-beans-optimized.webp" alt="Biji kopi pilihan Arjuna Coffee untuk proses roasting" width="1200" height="800" fetchpriority="high" />
+      </figure>
+
+      <div class="article-content">
+        <p>
+          Pernah menikmati dua jenis kopi yang memiliki karakter rasa berbeda meskipun sama-sama
+          berasal dari biji kopi pilihan? Salah satu faktor yang memengaruhi aroma dan rasa tersebut
+          adalah proses roasting atau penyangraian.
+        </p>
+
+        <p>
+          Roasting kopi merupakan proses pemanasan biji kopi mentah atau green bean untuk
+          mengembangkan aroma, warna, dan karakter rasa. Tingkat sangrai menjadi salah satu hal
+          penting yang perlu dipahami, baik oleh penikmat kopi maupun pelaku usaha kopi.
+        </p>
+
+        <h2>Apa Itu Tingkat Roasting Kopi?</h2>
+
+        <p>
+          Tingkat roasting kopi adalah tingkat kematangan biji kopi setelah melalui proses
+          penyangraian. Secara umum, tingkat sangrai sering dikelompokkan menjadi light roast,
+          medium roast, dan dark roast.
+        </p>
+
+        <p>
+          Setiap tingkat sangrai menghasilkan karakter yang berbeda. Namun, hasil akhirnya juga
+          dipengaruhi jenis biji, kondisi green bean, profil suhu, waktu sangrai, dan metode
+          penyeduhan.
+        </p>
+
+        <h2>1. Light Roast: Menonjolkan Karakter Asli Biji Kopi</h2>
+
+        <p>
+          Light roast merupakan tingkat sangrai ringan. Biji kopi biasanya berwarna cokelat muda dan
+          permukaannya belum tampak berminyak.
+        </p>
+
+        <p>
+          Pada tingkat ini, karakter asli biji kopi cenderung lebih terasa. Bergantung pada asal dan
+          varietasnya, kopi dapat menunjukkan kesan rasa buah, bunga, atau keasaman yang lebih
+          menonjol.
+        </p>
+
+        <p>
+          Light roast menarik bagi penikmat kopi yang senang mengeksplorasi karakter alami biji
+          kopi, terutama melalui metode seduh seperti pour over atau manual brew.
+        </p>
+
+        <h2>2. Medium Roast: Keseimbangan Aroma dan Rasa</h2>
+
+        <p>
+          Medium roast berada di antara light roast dan dark roast. Biji kopi umumnya berwarna
+          cokelat sedang dengan karakter rasa yang dapat terasa lebih seimbang.
+        </p>
+
+        <p>
+          Pada tingkat sangrai ini, rasa manis, asam, dan pahit dapat berpadu dengan karakter hasil
+          penyangraian. Medium roast juga cukup fleksibel untuk berbagai metode penyeduhan,
+          tergantung profil kopi yang ingin dicapai.
+        </p>
+
+        <p>
+          Bagi penikmat kopi yang menginginkan rasa tidak terlalu ringan maupun terlalu kuat, medium
+          roast bisa menjadi pilihan untuk dieksplorasi.
+        </p>
+
+        <h2>3. Dark Roast: Karakter Sangrai Lebih Kuat</h2>
+
+        <p>
+          Dark roast merupakan tingkat sangrai yang lebih tinggi. Biji kopi biasanya berwarna
+          cokelat gelap dan pada beberapa kondisi permukaannya dapat terlihat berminyak.
+        </p>
+
+        <p>
+          Karakter rasa hasil sangrai cenderung lebih kuat, dengan kesan panggang, cokelat, pahit,
+          atau smoky. Pada tingkat ini, karakter asli biji kopi bisa menjadi tidak terlalu dominan
+          dibandingkan tingkat sangrai yang lebih ringan.
+        </p>
+
+        <p>Dark roast cocok untuk penikmat kopi yang menyukai karakter sangrai tegas dan intens.</p>
+
+        <h2>Faktor yang Memengaruhi Hasil Roasting Kopi</h2>
+
+        <p>
+          Proses roasting bukan sekadar memanaskan biji hingga berubah warna. Roaster perlu
+          memperhatikan sejumlah faktor agar hasil sangrai sesuai dengan karakter biji dan tujuan
+          penyeduhan.
+        </p>
+
+        <ul>
+          <li>
+            <strong>Jenis biji kopi:</strong> Arabika, Robusta, dan Excelsa memiliki karakter yang
+            berbeda.
+          </li>
+          <li>
+            <strong>Kondisi green bean:</strong> Ukuran biji, kadar air, dan kualitas bahan baku
+            dapat memengaruhi proses sangrai.
+          </li>
+          <li>
+            <strong>Suhu dan waktu:</strong> Kombinasi keduanya memengaruhi perkembangan aroma,
+            warna, dan rasa.
+          </li>
+          <li>
+            <strong>Tujuan penyeduhan:</strong> Kopi untuk tubruk, manual brew, dan espresso dapat
+            membutuhkan pendekatan roasting yang berbeda.
+          </li>
+        </ul>
+
+        <h2>Apakah Semua Jenis Kopi Cocok dengan Tingkat Sangrai yang Sama?</h2>
+
+        <p>
+          Tidak selalu. Setiap jenis dan asal biji kopi mempunyai karakteristik tersendiri. Karena
+          itu, tingkat roasting sebaiknya disesuaikan dengan karakter bahan baku dan profil rasa
+          yang ingin dikembangkan.
+        </p>
+
+        <p>
+          Arabika sering dieksplorasi untuk mengenali keragaman aroma dan rasanya. Robusta memiliki
+          karakter yang dapat memberikan kesan rasa lebih kuat. Sementara itu, Excelsa atau yang
+          dikenal sebagai kopi Nongko di sekitar Pabelan juga menarik untuk dicoba dengan pendekatan
+          sangrai yang sesuai.
+        </p>
+
+        <p>
+          Kamu juga bisa membaca artikel kami tentang
+          <a href="/blog/mengenal-kopi-nongko/">mengenal kopi Nongko dan jenis Excelsa</a>
+          untuk mengetahui salah satu kopi lokal yang diperkenalkan Arjuna Coffee.
+        </p>
+
+        <h2>Jasa Roasting Kopi di Arjuna Coffee Pabelan</h2>
+
+        <p>
+          Bagi pemilik biji kopi yang ingin mengolah hasil panen atau persediaan green bean, proses
+          roasting dapat membantu mengembangkan karakter kopi sesuai kebutuhan.
+        </p>
+
+        <p>
+          Arjuna Coffee Pabelan menyediakan layanan roasting dan penggilingan kopi menggunakan
+          peralatan tradisional. Tersedia pilihan tingkat sangrai seperti Medium, Medium to Dark,
+          dan Dark yang dapat dikonsultasikan sesuai kebutuhan.
+        </p>
+
+        <p>
+          Pemilihan profil sangrai perlu mempertimbangkan jenis biji, kondisi bahan baku, serta
+          hasil rasa yang ingin dicapai. Dengan begitu, proses roasting tidak hanya berfokus pada
+          warna biji, tetapi juga karakter kopi setelah diseduh.
+        </p>
+
+        <p>
+          Selain layanan roasting, kamu juga dapat mengenal pilihan kopi dan minuman yang tersedia
+          melalui <a href="/menu/">halaman menu Arjuna Coffee</a>.
+        </p>
+
+        <h2>Kesimpulan</h2>
+
+        <p>
+          Light roast, medium roast, dan dark roast mempunyai karakter yang berbeda. Tidak ada satu
+          tingkat sangrai yang selalu paling baik untuk semua jenis kopi. Pilihan yang tepat
+          bergantung pada karakter biji, proses pengolahan, metode penyeduhan, dan selera
+          penikmatnya.
+        </p>
+
+        <p>
+          Memahami tingkat roasting dapat menjadi langkah awal untuk mengenal kopi lebih dekat. Jika
+          ingin berkonsultasi mengenai roasting dan penggilingan kopi, silakan
+          <a href="/#kontak">hubungi Arjuna Coffee Pabelan</a>.
+        </p>
+
+        <div class="article-navigation">
+          <div class="article-navigation-links">
+            <a href="/blog/" class="article-back">
+              ← Kembali ke Blog
+            </a>
+            <a href="/blog/mengenal-kopi-nongko/" class="article-more">
+              Baca artikel Kopi Nongko →
+            </a>
+          </div>
+
+          <div class="article-menu-link">
+            <a href="/menu/">Lihat Menu Arjuna Coffee</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>

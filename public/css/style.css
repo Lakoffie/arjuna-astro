@@ -2,14 +2,14 @@
    1. VARIABEL WARNA & TIPOGRAFI (TEMA ARJUNA)
    ========================================= */
 :root {
-  --bg-ivory: #FAF8F5;
-  --bg-surface: #FFFFFF;
-  --bg-dark: #1A1412;
-  --espresso: #2B1E19;
-  --gold: #C29B61;
-  --gold-light: #DFC394;
-  --text-main: #2E2522;
-  --text-muted: #6E625D;
+  --bg-ivory: #faf8f5;
+  --bg-surface: #ffffff;
+  --bg-dark: #1a1412;
+  --espresso: #2b1e19;
+  --gold: #c29b61;
+  --gold-light: #dfc394;
+  --text-main: #2e2522;
+  --text-muted: #6e625d;
   --border-soft: rgba(43, 30, 25, 0.1);
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
@@ -37,7 +37,10 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-serif);
   font-weight: 500;
   color: var(--espresso);
@@ -91,8 +94,9 @@ a {
 .reveal {
   opacity: 0;
   transform: translateY(36px);
-  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -101,9 +105,15 @@ a {
   transform: translateY(0);
 }
 
-.delay-1 { transition-delay: 0.1s; }
-.delay-2 { transition-delay: 0.2s; }
-.delay-3 { transition-delay: 0.3s; }
+.delay-1 {
+  transition-delay: 0.1s;
+}
+.delay-2 {
+  transition-delay: 0.2s;
+}
+.delay-3 {
+  transition-delay: 0.3s;
+}
 
 /* =========================================
    4. NAVBAR
@@ -185,8 +195,9 @@ a {
   width: 20px;
   height: 1.8px;
   background: var(--espresso);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.25s ease;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
   transform-origin: center;
 }
 
@@ -211,9 +222,10 @@ a {
   background: rgba(250, 248, 245, 0.98);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid transparent;
-  transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.3s ease,
-              border-color 0.3s ease;
+  transition:
+    grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    border-color 0.3s ease;
   overflow: hidden;
 }
 
@@ -251,7 +263,6 @@ a {
   padding-left: 10px;
 }
 
-
 /* =========================================
    5. TOMBOL (BUTTONS)
    ========================================= */
@@ -272,7 +283,7 @@ a {
 
 .btn-primary {
   background: var(--espresso);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .btn-primary:hover {
@@ -288,7 +299,7 @@ a {
 
 .btn-outline:hover {
   background: var(--espresso);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .btn-sm {
@@ -336,7 +347,7 @@ a {
 
 .hero-card {
   background: var(--bg-dark);
-  color: #FAF8F5;
+  color: #faf8f5;
   padding: 48px 40px;
   border-radius: 4px;
   position: relative;
@@ -391,7 +402,7 @@ a {
 }
 
 .hero-strip::before {
-  content: "";
+  content: '';
   position: absolute;
   top: 0;
   left: 32px;
@@ -518,9 +529,10 @@ a {
   transition: var(--transition);
 }
 
-.tab-btn.active, .tab-btn:hover {
+.tab-btn.active,
+.tab-btn:hover {
   background: var(--espresso);
-  color: #FFFFFF;
+  color: #ffffff;
   border-color: var(--espresso);
 }
 
@@ -625,7 +637,7 @@ a {
   max-width: 480px;
   padding: 36px;
   border-radius: 4px;
-  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
 }
 
 .modal-box h3 {
@@ -681,7 +693,7 @@ a {
 }
 
 .about-card::before {
-  content: "";
+  content: '';
   position: absolute;
   top: 0;
   left: 44px;
@@ -729,7 +741,6 @@ a {
   }
 }
 
-
 /* =========================================
    10. FOOTER
    ========================================= */
@@ -742,7 +753,7 @@ footer {
 }
 
 footer .brand {
-  color: #FFFFFF;
+  color: #ffffff;
   display: inline-block;
   margin-bottom: 12px;
 }
@@ -751,13 +762,11 @@ footer .brand {
    11. RESPONSIVE
    ========================================= */
 @media (max-width: 900px) {
-  .hero-grid, .grid-3 {
+  .hero-grid,
+  .grid-3 {
     grid-template-columns: 1fr;
   }
-  /* =========================================
-   PERBAIKAN JARAK HERO (KHUSUS HP & UMUM)
-   ========================================= */
-@media (max-width: 900px) {
+
   .hero {
     min-height: auto;
     display: block;
@@ -788,12 +797,12 @@ footer .brand {
   .section {
     padding: 64px 0;
   }
-}
 
   .nav-links {
     display: none;
   }
 }
+
 /* =========================================
    HALAMAN KATALOG MENU (QR & SEO)
    ========================================= */
@@ -969,7 +978,7 @@ footer .brand {
 }
 
 .contact-card::before {
-  content: "";
+  content: '';
   position: absolute;
   top: 0;
   left: 22px;
@@ -1067,7 +1076,6 @@ footer .brand {
   }
 }
 
-
 /* =========================================
    BLOG ARJUNA COFFEE
    ========================================= */
@@ -1122,8 +1130,8 @@ footer .brand {
 }
 
 .blog-category {
-justify-content: center; 
- display: inline-block;
+  justify-content: center;
+  display: inline-block;
   color: var(--gold);
   font-size: 0.75rem;
   font-weight: 600;
@@ -1170,52 +1178,65 @@ justify-content: center;
 }
 
 .article-container {
-  max-width: 790px;
+  max-width: 760px;
   margin: auto;
 }
 
 .article-header {
-  margin-bottom: 42px;
-}
-
-.article-back {
-  display: inline-block;
-  margin-bottom: 45px;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  position: relative;
-  z-index: 1;
-}
-
-.article-header {
   display: block;
-  margin-top: 0;
+  margin: 0 0 42px;
 }
 
 .article-header h1 {
   display: block;
+  max-width: 720px;
   margin-top: 0;
   clear: both;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.article-back {
+  display: inline-block;
+  margin-bottom: 35px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+  transition: var(--transition);
+}
+
+.article-back:hover {
+  color: var(--gold);
 }
 
 .article-meta {
   color: var(--text-muted);
-  font-size: 0.85rem;
+  margin-top: 10px;
+  font-size: 0.82rem;
 }
 
 .article-content {
   font-size: 1rem;
-  line-height: 1.9;
+  line-height: 1.95;
+  color: var(--text-main);
 }
 
 .article-content p {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
+  text-align: left;
   color: var(--text-main);
 }
 
 .article-content h2 {
-  font-size: 1.7rem;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  line-height: 1.4;
   margin: 42px 0 16px;
+}
+
+.article-content h2:first-child {
+  margin-top: 0;
 }
 
 .article-footer {
@@ -1233,37 +1254,6 @@ justify-content: center;
   font-weight: 600;
   font-size: 0.9rem;
 }
-
-@media (max-width: 700px) {
-  .blog-heading {
-    padding: 85px 0 55px;
-  }
-
-  .blog-list-section {
-    padding: 50px 0 70px;
-  }
-
-  .blog-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .blog-card-content {
-    padding: 25px;
-  }
-
-  .article-page {
-  padding: 85px 22px 75px;
-}
-
-  .article-footer {
-    flex-direction: column;
-  }
-}
-
-
-/* =========================================
-   BLOG TYPOGRAPHY & ARTICLE REFINEMENT
-   ========================================= */
 
 .blog-section-title {
   margin-bottom: 30px;
@@ -1293,55 +1283,31 @@ justify-content: center;
   color: var(--gold);
 }
 
-.article-container {
-  max-width: 760px;
-}
-
-.article-header h1 {
-  max-width: 720px;
-  font-size: clamp(2rem, 5vw, 2.8rem);
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-}
-
-.article-meta {
-  margin-top: 10px;
-  font-size: 0.82rem;
-}
-
-.article-content {
-  font-size: 1rem;
-  line-height: 1.95;
-  color: var(--text-main);
-}
-
-.article-content p {
-  margin-bottom: 24px;
-  text-align: left;
-}
-
-.article-content h2 {
-  font-size: clamp(1.4rem, 3vw, 1.8rem);
-  line-height: 1.4;
-  margin-top: 42px;
-  margin-bottom: 16px;
-}
-
-.article-content h2:first-child {
-  margin-top: 0;
-}
-
-.article-back {
-  display: inline-block;
-  margin-bottom: 35px;
-  transition: var(--transition);
-}
-
-.article-back:hover {
-  color: var(--gold);
-}
-
 @media (max-width: 700px) {
+  .blog-heading {
+    padding: 85px 0 55px;
+  }
+
+  .blog-list-section {
+    padding: 50px 0 70px;
+  }
+
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-card-content {
+    padding: 25px;
+  }
+
+  .article-page {
+    padding: 85px 22px 75px;
+  }
+
+  .article-footer {
+    flex-direction: column;
+  }
+
   .blog-section-title h2 {
     font-size: 1.55rem;
   }
@@ -1410,4 +1376,88 @@ justify-content: center;
   .article-navigation-links a {
     font-size: 0.75rem;
   }
+}
+
+/* HERO DAN FOOTER - FINAL */
+.hero-card h2 {
+  color: var(--gold-light);
+  font-size: 1.6rem;
+  margin-bottom: 14px;
+}
+
+.hero-stat {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 20px;
+}
+
+.hero-stat div {
+  min-width: 0;
+  padding-left: 9px;
+  border-left: 1px solid var(--gold);
+}
+
+.hero-stat div strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  color: var(--gold);
+}
+
+.hero-stat div span {
+  display: block;
+  color: rgba(250, 248, 245, 0.65);
+  font-size: clamp(0.55rem, 1.8vw, 0.75rem);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  overflow-wrap: break-word;
+}
+
+footer {
+  background: var(--bg-dark);
+  border-top: 1px solid rgba(201, 164, 92, 0.35);
+  padding: 20px 0 12px;
+  color: rgba(250, 248, 245, 0.7);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+footer .brand {
+  display: inline-block;
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 5px;
+}
+
+footer .brand span {
+  color: var(--gold-light);
+}
+
+footer p {
+  color: rgba(250, 248, 245, 0.55);
+  font-size: 0.68rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+/* Gambar utama artikel blog */
+.article-hero-image {
+  margin: 0 0 2rem;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.article-hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
 }

@@ -5,6 +5,5 @@ export default defineConfig({
   site: 'https://arjunacoffee.biz.id',
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap()]
+  integrations: [sitemap()],
 });
-

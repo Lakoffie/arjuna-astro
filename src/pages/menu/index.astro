@@ -39,12 +39,6 @@ import Footer from "../../components/Footer.astro";
     ]
   }
   </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NM8X2L6D"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 
   <!-- NAVBAR -->
 <Navbar scrolled />
@@ -544,23 +538,5 @@ import Footer from "../../components/Footer.astro";
 
 <Footer />
 
-  <script>
-    (function () {
-      const tabs = document.querySelectorAll('.menu-filter-bar .tab-btn');
-      const groups = document.querySelectorAll('.menu-group');
-
-      tabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          tabs.forEach((t) => t.classList.remove('active'));
-          tab.classList.add('active');
-
-          const filter = tab.getAttribute('data-filter');
-          groups.forEach((group) => {
-            const match = filter === 'all' || group.getAttribute('data-group') === filter;
-            group.style.display = match ? '' : 'none';
-          });
-        });
-      });
-    })();
-  </script>
+  <script is:inline src="/js/menu-filter.js"></script>
 </BaseLayout>
