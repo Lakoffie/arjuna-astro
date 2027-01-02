@@ -83,6 +83,13 @@ searchOrderEl.addEventListener("input", () => {
 
         detail.append(name, info);
 
+        if (order.note && order.note.trim()) {
+          const note = document.createElement("small");
+          note.className = "order-customer-note";
+          note.textContent = "Catatan: " + order.note.trim();
+          detail.append(note);
+        }
+
         const selectButton = document.createElement("button");
         selectButton.textContent = "Pilih Pesanan";
         selectButton.className = "remove";

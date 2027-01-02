@@ -1,4 +1,4 @@
-      
+
       const money = (value) =>
         'Rp' + Number(value || 0).toLocaleString('id-ID');
 
@@ -12,6 +12,19 @@
       const cartSummaryList = document.querySelector('#cartSummaryList');
       const checkoutPanel = document.querySelector('#checkoutPanel');
       const paymentInstruction = document.querySelector('#paymentInstruction');
+      const orderSuccess = document.querySelector('#orderSuccess');
+      const noticeHost = document.querySelector('#orderNotice');
+
+      function showNotice(message, type = 'error') {
+        noticeHost.textContent = message;
+        noticeHost.className = `order-notice ${type}`;
+        noticeHost.hidden = false;
+        clearTimeout(showNotice.timer);
+        showNotice.timer = setTimeout(() => {
+          noticeHost.hidden = true;
+        }, 3500);
+      }
+
 
       function escapeHTML(value) {
         return String(value ?? '').replace(/[&<>"']/g, (char) => ({
@@ -23,9 +36,70 @@
         })[char]);
       }
 
+      const API_BASE_URL = import.meta.env.PUBLIC_ORDER_API_URL || '';
+
+      const ORDER_KEY_STORAGE = 'arjuna_pending_order_v1';
+      let pendingOrderFingerprint = '';
+      let pendingOrderKey = '';
+
+      function getIdempotencyKey(payload) {
+        const fingerprint = JSON.stringify(payload);
+
+        if (fingerprint === pendingOrderFingerprint && pendingOrderKey) {
+          return pendingOrderKey;
+        }
+
+        let key = '';
+
+        try {
+          const saved = JSON.parse(
+            sessionStorage.getItem(ORDER_KEY_STORAGE) || 'null'
+          );
+
+          if (saved?.fingerprint === fingerprint &&
+              typeof saved.key === 'string') {
+            key = saved.key;
+          }
+        } catch {}
+
+        if (!key) {
+          key = crypto.randomUUID();
+        }
+
+        pendingOrderFingerprint = fingerprint;
+        pendingOrderKey = key;
+
+        try {
+          sessionStorage.setItem(
+            ORDER_KEY_STORAGE,
+            JSON.stringify({ fingerprint, key })
+          );
+        } catch {}
+
+        return key;
+      }
+
+      function clearIdempotencyKey() {
+        pendingOrderFingerprint = '';
+        pendingOrderKey = '';
+
+        try {
+          sessionStorage.removeItem(ORDER_KEY_STORAGE);
+        } catch {}
+      }
+
+
       async function loadMenu() {
         try {
-          throw new Error('Layanan menu online sementara dinonaktifkan.');
+          if (!API_BASE_URL) {
+            throw new Error('Alamat API menu belum dikonfigurasi.');
+          }
+
+          const response = await fetch(`${API_BASE_URL}/api/menu`, {
+            method: 'GET',
+            headers: { Accept: 'application/json' },
+            cache: 'no-store'
+          });
 
           if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
@@ -292,7 +366,8 @@
 
       menuContainer.addEventListener('click', (event) => {
         if (event.target.closest('#retryMenu')) {
-          loadMenu();
+
+      loadMenu();
           return;
         }
 
@@ -366,7 +441,7 @@
 
       document.querySelector('#checkoutButton').addEventListener('click', () => {
         if (getSelectedItems().length === 0) {
-          alert('Pilih menu terlebih dahulu.');
+          showNotice('Pilih kopi yang ingin kamu nikmati terlebih dahulu.');
           return;
         }
 
@@ -397,13 +472,13 @@
         const selected = getSelectedItems();
 
         if (!customerName) {
-          alert('Silakan isi nama pelanggan terlebih dahulu.');
+          showNotice('Nama kamu belum diisi. Yuk, isi dulu.');
           document.querySelector('#customerName').focus();
           return;
         }
 
         if (selected.length === 0) {
-          alert('Keranjang masih kosong.');
+          showNotice('Keranjangmu masih kosong.');
           return;
         }
 
@@ -436,14 +511,72 @@
         paymentButton.disabled = true;
         paymentButton.textContent = 'Mengirim pesanan...';
 
-                try {
-          throw new Error('Pengiriman pesanan sementara dinonaktifkan sampai backend baru tersedia.');
+        try {
+          if (!API_BASE_URL) {
+            throw new Error('Alamat API pesanan belum dikonfigurasi.');
+          }
+
+          const payload = {
+            customerName,
+            paymentMethod,
+            items,
+            note
+          };
+
+          const idempotencyKey = getIdempotencyKey(payload);
+
+          const response = await fetch(`${API_BASE_URL}/api/orders`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Idempotency-Key': idempotencyKey
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const result = await response.json();
+
+          if (!response.ok || !result.success) {
+            throw new Error(
+              result.error || 'Pesanan gagal dikirim. Silakan coba lagi.'
+            );
+          }
+
+          clearIdempotencyKey();
+          quantities.clear();
+          updateCart();
+
+          paymentButton.textContent = 'Kirim pesanan ke kasir';
+          paymentButton.disabled = false;
+
+          closeCart();
+
+          document.querySelector('#successOrderId').textContent = result.orderId;
+          document.querySelector('#successOrderTotal').textContent = money(result.total);
+          document.querySelector('#successPaymentMethod').textContent =
+            paymentMethod === 'cash' ? 'Tunai di kasir' : 'QRIS di kasir';
+          orderSuccess.hidden = false;
+          document.body.classList.add('success-open');
+
         } catch (error) {
           console.error('Pengiriman pesanan:', error);
-          alert(error.message || 'Gagal mengirim pesanan. Silakan coba lagi.');
+          showNotice(error.message || 'Pesanan belum berhasil dikirim. Silakan coba lagi.');
           paymentButton.textContent = 'Kirim pesanan ke kasir';
           paymentButton.disabled = false;
         }
+      });
+
+      function closeSuccess() {
+        orderSuccess.hidden = true;
+        document.body.classList.remove('success-open');
+      }
+
+      orderSuccess.querySelectorAll('[data-close-success]').forEach((button) => {
+        button.addEventListener('click', closeSuccess);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !orderSuccess.hidden) closeSuccess();
       });
 
       loadMenu();

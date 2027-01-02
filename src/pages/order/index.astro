@@ -7,9 +7,12 @@ import '../../styles/order.css';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#171b16" />
-    <title>Order - Arjuna Coffee</title>
-    <meta name="description" content="Pesan minuman dan cemilan Arjuna Coffee." />
+    <meta name="theme-color" content="#263629" />
+    <title>Menu & Pesan | Arjuna Coffee</title>
+    <meta
+      name="description"
+      content="Jelajahi pilihan kopi dan minuman Arjuna Coffee. Temukan teman yang pas untuk menemani harimu."
+    />
   </head>
 
   <body>
@@ -18,20 +21,49 @@ import '../../styles/order.css';
         <div class="brand-icon">A</div>
         <div>
           <strong>ARJUNA COFFEE</strong>
-          <small>Order Menu</small>
+          <small>Kopi sederhana, cerita istimewa.</small>
         </div>
       </a>
       <span class="open-label">
         <span></span>
-        Pesan di sini
+        MENU KAMI
       </span>
     </header>
 
     <main>
       <section class="intro">
-        <p class="eyebrow">SELAMAT DATANG</p>
-        <h1>Mau pesan apa hari ini?</h1>
-        <p>Pilih menu favoritmu dan masukkan ke keranjang.</p>
+        <div class="intro-content">
+          <p class="eyebrow">SUGENG RAWUH · SELAMAT DATANG</p>
+          <h1>Setiap tegukan punya <em>cerita.</em></h1>
+          <p class="intro-description">
+            Tak perlu terburu-buru. Kenali pilihan kami, temukan rasa
+            favoritmu, dan nikmati waktu dengan secangkir teman.
+          </p>
+          <div class="intro-signature">
+            <span class="signature-line"></span>
+            <span>Diracik dengan sepenuh hati</span>
+          </div>
+        </div>
+
+        <div class="intro-decoration" aria-hidden="true">
+          <div class="coffee-orbit orbit-one"></div>
+          <div class="coffee-orbit orbit-two"></div>
+          <div class="coffee-cup">
+            <span>☕</span>
+          </div>
+          <span class="decoration-bean bean-one"></span>
+          <span class="decoration-bean bean-two"></span>
+          <span class="decoration-leaf">✳</span>
+        </div>
+      </section>
+
+      <section class="menu-heading">
+        <div>
+          <p class="eyebrow">DARI KEDAI KAMI UNTUKMU</p>
+          <h2>Jelajahi menu</h2>
+          <p>Barangkali ada rasa baru yang akan jadi kesukaanmu.</p>
+        </div>
+        <span class="menu-heading-mark" aria-hidden="true">✳</span>
       </section>
 
       <nav class="category-nav" id="categoryNav" aria-label="Kategori menu"></nav>
@@ -41,6 +73,13 @@ import '../../styles/order.css';
           Menghubungkan ke menu Arjuna Coffee...
         </p>
       </div>
+
+      <section class="closing-note">
+        <span class="closing-mark">A</span>
+        <p class="eyebrow">ARJUNA COFFEE</p>
+        <h2>Bukan sekadar kopi.<br />Ada cerita di setiap kunjungan.</h2>
+        <p>Terima kasih sudah mampir. Semoga harimu menyenangkan.</p>
+      </section>
     </main>
 
     <button class="cart-bar" id="cartButton" type="button">
@@ -130,6 +169,37 @@ import '../../styles/order.css';
             Harga mengikuti daftar harga resmi Arjuna Coffee.
           </p>
         </div>
+      </section>
+    </div>
+
+
+    <div class="order-notice" id="orderNotice" role="status" aria-live="polite" hidden></div>
+
+    <div class="order-success" id="orderSuccess" hidden>
+      <div class="order-success-backdrop" data-close-success></div>
+      <section class="order-success-card" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+        <button class="success-close" type="button" data-close-success aria-label="Tutup">×</button>
+        <div class="success-coffee-mark">☕</div>
+        <p class="eyebrow">ARJUNA COFFEE</p>
+        <h2 id="successTitle">Pesanan diterima!</h2>
+        <p class="success-message">Terima kasih sudah memilih kopi kami. Pesananmu sudah sampai ke kasir.</p>
+        <div class="success-detail">
+          <span>Nomor pesanan</span>
+          <strong id="successOrderId"></strong>
+        </div>
+        <div class="success-detail">
+          <span>Total pesanan</span>
+          <strong id="successOrderTotal"></strong>
+        </div>
+        <div class="success-status">
+          <span class="success-status-dot"></span>
+          Menunggu diproses
+        </div>
+        <p class="success-payment">Pembayaran: <strong id="successPaymentMethod"></strong></p>
+        <button class="checkout-button success-done" type="button" data-close-success>
+          Kembali menikmati kopi
+        </button>
+        <p class="success-footer">Sampai jumpa di tegukan berikutnya. ❤️</p>
       </section>
     </div>
 
