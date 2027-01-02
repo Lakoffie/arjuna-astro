@@ -1,0 +1,138 @@
+---
+import '../../styles/order.css';
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171b16" />
+    <title>Order - Arjuna Coffee</title>
+    <meta name="description" content="Pesan minuman dan cemilan Arjuna Coffee." />
+  </head>
+
+  <body>
+    <header class="topbar">
+      <a href="/" class="brand">
+        <div class="brand-icon">A</div>
+        <div>
+          <strong>ARJUNA COFFEE</strong>
+          <small>Order Menu</small>
+        </div>
+      </a>
+      <span class="open-label">
+        <span></span>
+        Pesan di sini
+      </span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">SELAMAT DATANG</p>
+        <h1>Mau pesan apa hari ini?</h1>
+        <p>Pilih menu favoritmu dan masukkan ke keranjang.</p>
+      </section>
+
+      <nav class="category-nav" id="categoryNav" aria-label="Kategori menu"></nav>
+
+      <div id="menuContainer">
+        <p style="text-align:center;padding:40px 15px">
+          Menghubungkan ke menu Arjuna Coffee...
+        </p>
+      </div>
+    </main>
+
+    <button class="cart-bar" id="cartButton" type="button">
+      <span class="cart-icon">
+        🛒 <span id="cartCount">0</span>
+      </span>
+      <span class="cart-label">
+        <strong>Keranjang</strong>
+        <small id="cartItems">Belum ada pesanan</small>
+      </span>
+      <strong class="cart-total" id="cartTotal">Rp0</strong>
+      <span class="cart-arrow">›</span>
+    </button>
+
+    <div class="cart-modal" id="cartModal" hidden>
+      <div class="cart-backdrop" data-close-cart></div>
+
+      <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <div class="cart-panel-header">
+          <div>
+            <p class="eyebrow">PESANAN KAMU</p>
+            <h2 id="cartTitle">Ringkasan Keranjang</h2>
+          </div>
+          <button type="button" class="cart-close" data-close-cart aria-label="Tutup">×</button>
+        </div>
+
+        <div class="cart-summary-list" id="cartSummaryList"></div>
+
+        <section class="checkout-panel" id="checkoutPanel" hidden>
+          <h3>Detail Pesanan</h3>
+
+          <label for="customerName">Nama pelanggan</label>
+          <input
+            id="customerName"
+            type="text"
+            maxlength="60"
+            placeholder="Masukkan nama kamu"
+            autocomplete="name"
+          />
+
+          <p class="payment-label">Metode pembayaran</p>
+
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="cash" checked />
+            <span>
+              <strong>Cash</strong>
+              <small>Bayar tunai langsung di kasir.</small>
+            </span>
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="qris" />
+            <span>
+              <strong>QRIS</strong>
+              <small>Bayar melalui QRIS di kasir.</small>
+            </span>
+          </label>
+
+          <div class="payment-instruction" id="paymentInstruction">
+            Silakan lakukan pembayaran tunai di kasir Arjuna Coffee.
+          </div>
+
+          <button type="button" class="checkout-button" id="paymentInstructionButton">
+            Kirim pesanan ke kasir
+          </button>
+
+          <button type="button" class="cart-back-button" id="backToCart">
+            Kembali ke keranjang
+          </button>
+        </section>
+
+        <div class="cart-summary-footer">
+          <div class="cart-summary-total">
+            <span>Total sementara</span>
+            <strong id="cartSummaryTotal">Rp0</strong>
+          </div>
+
+          <button type="button" class="checkout-button" id="checkoutButton">
+            Lanjutkan Checkout
+          </button>
+
+          <button type="button" class="cart-back-button" data-close-cart>
+            Kembali ke menu
+          </button>
+
+          <p class="cart-disclaimer">
+            Harga mengikuti daftar harga resmi Arjuna Coffee.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <script src="../../scripts/order.js"></script>
+  </body>
+</html>
